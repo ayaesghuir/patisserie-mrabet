@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pâtisserie Mrabet — Pâtisserie & Pains Spéciaux · Nabeul</title>
+<meta name="description" content="Pâtisserie Mrabet à Nabeul : trompe-l'œil, korean cakes, kounefa, viennoiseries, glaces artisanales, gâteaux tunisiens et pièces montées. Commandez sur WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%231E3A2B%27/%3E%3Cpath d=%27M43 44L39 88H61L57 44Z%27 fill=%27%23E2BF7A%27/%3E%3Cg stroke=%27%23E2BF7A%27 stroke-width=%276%27%3E%3Cpath d=%27M50 40V10M50 40H80M50 40V70M50 40H20%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Manrope:wght@400;500;600;700&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F7F1E6; --cream:#EFE5D2; --paper:#FBF8F2;
+  --green:#1E3A2B; --green-2:#2C5140; --ink:#1A1A16; --muted:#6B6A5E;
+  --gold:#C49A4E; --gold-2:#E2BF7A; --peach:#E9874F; --rose:#D9465A;
+  --r:22px; --shadow:0 30px 60px -30px rgba(30,58,43,.35);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+main{overflow-x:clip}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Fraunces,Georgia,serif}
+.ar{font-family:"Reem Kufi",system-ui,sans-serif;direction:rtl}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.02;letter-spacing:-.02em;color:var(--green)}
+h2{font-size:clamp(2.3rem,5.2vw,4.4rem)}
+h2 em,h1 em{font-style:italic;font-weight:300;color:var(--gold)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.6rem;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s;cursor:pointer;border:0}
+.btn-primary{background:var(--green);color:var(--ivory);box-shadow:0 14px 30px -14px rgba(30,58,43,.7)}
+.btn-primary:hover{transform:translateY(-3px);background:var(--green-2)}
+.btn-ghost{border:1.5px solid rgba(30,58,43,.25);color:var(--green)}
+.btn-ghost:hover{border-color:var(--green);transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;background:var(--green);z-index:100;display:grid;place-items:center;transition:clip-path 1s var(--ease) .2s;clip-path:inset(0 0 0 0)}
+#loader.done{clip-path:inset(0 0 100% 0)}
+#loader .mill{width:110px;color:var(--gold-2)}
+#loader .mill .blades{animation:spin 1.4s linear infinite;transform-origin:50px 38px}
+#loader p{color:var(--ivory);font-family:Fraunces,serif;font-size:1.4rem;letter-spacing:.3em;text-align:center;margin-top:.8rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,padding .35s,box-shadow .35s;padding:1.3rem 0}
+header.scrolled{background:rgba(247,241,230,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.7rem 0;box-shadow:0 1px 0 rgba(30,58,43,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand .mill{width:38px;color:var(--green)}
+.brand b{font-family:Fraunces,serif;font-size:1.45rem;font-weight:600;color:var(--green);letter-spacing:.04em}
+.brand small{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:-3px}
+.links{display:flex;gap:2rem;font-weight:600;font-size:.92rem;color:var(--green)}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1.5px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:.75rem 1.2rem}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;height:2px;width:24px;background:var(--green);margin:5px auto;transition:.3s}
+@media (max-width:900px){
+  .links{position:fixed;inset:0;background:var(--green);flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;font-family:Fraunces,serif;font-size:2rem;color:var(--ivory);transform:translateY(-100%);transition:transform .6s var(--ease)}
+  .links.open{transform:none}
+  .nav .btn{display:none}
+  .burger{display:block;position:relative;z-index:60}
+  .burger.open span{background:var(--ivory)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;padding:8.5rem 0 4rem;position:relative;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,6.6rem);margin:1.2rem 0 1.4rem}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .line span{transform:none}
+.hero h1 .line:nth-child(2) span{transition-delay:.12s}
+.hero h1 .line:nth-child(3) span{transition-delay:.24s}
+.hero .ar{font-size:1.25rem;color:var(--green-2);margin-bottom:1rem;display:block;text-align:left}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero-facts{display:flex;gap:2.4rem;margin-top:2.8rem;padding-top:1.6rem;border-top:1px solid rgba(30,58,43,.12)}
+.hero-facts b{display:block;font-family:Fraunces,serif;font-size:1.9rem;color:var(--green);font-weight:500;line-height:1}
+.hero-facts span{font-size:.8rem;color:var(--muted)}
+.collage{position:relative;height:min(640px,72vh)}
+.collage figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);will-change:transform}
+.collage figure img{width:100%;height:100%;object-fit:cover}
+.c1{width:58%;height:78%;right:4%;top:2%;border-radius:200px 200px var(--r) var(--r)!important}
+.c2{width:40%;height:42%;left:0;top:14%;transform:rotate(-5deg)}
+.c3{width:42%;height:38%;left:8%;bottom:0;transform:rotate(4deg)}
+.mill-big{position:absolute;right:-2%;bottom:-4%;width:150px;color:var(--gold);z-index:3;filter:drop-shadow(0 10px 20px rgba(0,0,0,.15))}
+.mill-big .blades{transform-origin:50px 38px}
+.badge{position:absolute;z-index:4;left:42%;top:46%;background:var(--paper);border-radius:999px;padding:.7rem 1.1rem;font-weight:700;font-size:.82rem;color:var(--green);box-shadow:var(--shadow);display:flex;gap:.5rem;align-items:center;animation:float 5s ease-in-out infinite}
+.badge i{width:9px;height:9px;border-radius:50%;background:#3BB26B;box-shadow:0 0 0 4px rgba(59,178,107,.2)}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.collage{height:460px}.hero{padding-top:7rem}}
+@media (max-width:560px){.hero-facts{gap:1.2rem}.hero-facts b{font-size:1.5rem}.hero-facts span{font-size:.72rem}.collage{height:400px}.mill-big{width:100px}.badge{left:30%;top:52%}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--green);color:var(--ivory);padding:1.3rem 0;overflow:hidden;transform:rotate(-1.5deg);margin:1rem -2vw}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:marq 32s linear infinite;font-family:Fraunces,serif;font-size:clamp(1.4rem,2.6vw,2.2rem);font-style:italic;font-weight:300;white-space:nowrap}
+.marquee .track span{display:flex;align-items:center;gap:3rem}
+.marquee .track span::after{content:"✦";color:var(--gold-2);font-style:normal;font-size:.8em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:clamp(5rem,10vw,8.5rem) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:3.2rem;flex-wrap:wrap}
+
+/* ---------- trompe l'oeil ---------- */
+.trompe{background:var(--paper)}
+.trompe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.flip{perspective:1400px;aspect-ratio:4/5;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .9s var(--ease);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.flip:hover .front img{transform:scale(1.05)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(20,30,22,.75))}
+.front .q{position:absolute;left:1.3rem;right:1.3rem;bottom:1.3rem;z-index:2;color:#fff}
+.front .q b{font-family:Fraunces,serif;font-size:1.6rem;font-weight:500;display:block;line-height:1.1}
+.front .q small{opacity:.85;font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center;margin-top:.4rem}
+.back{transform:rotateY(180deg);background:var(--green);color:var(--ivory);padding:2rem;display:flex;flex-direction:column;justify-content:center}
+.back .big{font-family:Fraunces,serif;font-size:clamp(2.2rem,3.6vw,3rem);line-height:1;color:var(--gold-2);font-style:italic}
+.back p{margin-top:1rem;opacity:.85}
+.back .tag{margin-top:1.4rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2)}
+@media (max-width:900px){.trompe-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.trompe-grid{grid-template-columns:1fr}}
+
+/* ---------- univers (menu) ---------- */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tab{padding:.65rem 1.15rem;border-radius:999px;border:1.5px solid rgba(30,58,43,.18);background:transparent;font:600 .88rem Manrope,sans-serif;color:var(--green);cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--green)}
+.tab.on{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:260px;gap:1.1rem}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--cream);transition:opacity .45s,transform .45s var(--ease)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover img{transform:scale(1.07)}
+.card .info{position:absolute;inset:auto .8rem .8rem .8rem;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-radius:16px;padding:.8rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;transform:translateY(6px);transition:transform .4s var(--ease)}
+.card:hover .info{transform:none}
+.card .info b{font-family:Fraunces,serif;font-weight:500;font-size:1.1rem;color:var(--green);display:block;line-height:1.15}
+.card .info small{color:var(--muted);font-size:.78rem}
+.card .info a{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transition:background .25s}
+.card .info a:hover{background:var(--gold)}
+.card .info a svg{width:16px}
+.card.w2{grid-column:span 2}.card.h2{grid-row:span 2}
+.card.hide{display:none}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}}
+@media (max-width:560px){.bento{grid-template-columns:1fr;grid-auto-rows:300px}.card.w2{grid-column:auto}.card.h2{grid-row:auto}}
+
+/* ---------- journée ---------- */
+.day{background:var(--green);color:var(--ivory);position:relative;overflow:hidden}
+.day h2{color:var(--ivory)}
+.day .lead{color:rgba(247,241,230,.72)}
+.day-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.day-sticky{position:sticky;top:7rem}
+.day-photo{margin-top:2.4rem;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;position:relative}
+.day-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.4s var(--ease)}
+.day-photo img.on{opacity:1;transform:none}
+.moment{padding:2.4rem 0;border-top:1px solid rgba(247,241,230,.14);opacity:.35;transition:opacity .5s}
+.moment.on{opacity:1}
+.moment .t{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.moment h3{color:var(--ivory);font-size:clamp(1.8rem,3.2vw,2.7rem);margin:.6rem 0}
+.moment p{color:rgba(247,241,230,.75);max-width:46ch}
+.moment ul{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;list-style:none}
+.moment li{font-size:.8rem;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(226,191,122,.4);color:var(--gold-2)}
+@media (max-width:900px){.day-wrap{grid-template-columns:1fr;gap:1rem}.day-sticky{position:static}.day-photo{display:none}.moment{opacity:1}}
+
+/* ---------- événements ---------- */
+.events-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.stack{position:relative;height:620px}
+.stack figure{position:absolute;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.s1{width:66%;height:88%;left:0;top:0}
+.s2{width:48%;height:46%;right:0;bottom:0;border:8px solid var(--ivory)}
+.occasions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:2rem 0}
+.occ{padding:1.1rem 1.2rem;border-radius:16px;background:var(--paper);border:1px solid rgba(30,58,43,.08);transition:.3s}
+.occ:hover{border-color:var(--gold);transform:translateY(-3px)}
+.occ b{font-family:Fraunces,serif;font-weight:500;font-size:1.15rem;color:var(--green);display:block}
+.occ span{font-size:.85rem;color:var(--muted)}
+@media (max-width:900px){.events-grid{grid-template-columns:1fr}.stack{height:480px}}
+
+/* ---------- commande ---------- */
+.order{background:var(--cream)}
+.order-box{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:var(--paper);border-radius:32px;overflow:hidden;box-shadow:var(--shadow)}
+.order-side{position:relative;min-height:540px}
+.order-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.order-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,58,43,.1),rgba(30,58,43,.85))}
+.order-side .txt{position:absolute;z-index:2;left:2rem;right:2rem;bottom:2rem;color:var(--ivory)}
+.order-side .txt h3{color:var(--ivory);font-size:2.2rem}
+.order-side .txt p{opacity:.85;margin-top:.6rem}
+form{padding:clamp(1.6rem,4vw,3rem)}
+.steps{display:flex;gap:.4rem;margin-bottom:1.8rem}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(30,58,43,.12);overflow:hidden;position:relative}
+.steps i.on::after{content:"";position:absolute;inset:0;background:var(--gold);animation:grow .5s var(--ease)}
+@keyframes grow{from{transform:scaleX(0);transform-origin:left}}
+.field{margin-bottom:1.3rem}
+.field>label{display:block;font-weight:700;font-size:.85rem;color:var(--green);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:.6rem 1rem;border-radius:999px;border:1.5px solid rgba(30,58,43,.16);font-size:.88rem;font-weight:600;cursor:pointer;transition:.2s;color:var(--ink)}
+.chips label:hover{border-color:var(--green)}
+.chips input:checked+label{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.chips input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input[type=text],input[type=date],input[type=number],textarea,select{width:100%;padding:.9rem 1rem;border-radius:14px;border:1.5px solid rgba(30,58,43,.14);background:var(--ivory);font:500 .95rem Manrope,sans-serif;color:var(--ink);transition:border .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold)}
+textarea{resize:vertical;min-height:90px}
+.wa{background:#1F7A4D;color:#fff;width:100%;justify-content:center;margin-top:.4rem;font-size:1rem;padding:1.1rem}
+.wa:hover{background:#17663f;transform:translateY(-2px)}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.8rem}
+@media (max-width:900px){.order-box{grid-template-columns:1fr}.order-side{min-height:280px}.row{grid-template-columns:1fr}}
+
+/* ---------- boutique ---------- */
+.shop-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem}
+.map{border-radius:var(--r);overflow:hidden;min-height:440px;background:var(--cream);position:relative}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
+.shop-info{background:var(--green);color:var(--ivory);border-radius:var(--r);padding:2.4rem;display:flex;flex-direction:column;gap:1.6rem}
+.shop-info h3{color:var(--ivory);font-size:2rem}
+.shop-info .it{display:flex;gap:1rem;align-items:flex-start}
+.shop-info .it svg{width:22px;flex:none;color:var(--gold-2);margin-top:3px}
+.shop-info .it b{display:block;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2)}
+.shop-info .it a:hover{color:var(--gold-2)}
+.shop-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.2rem}
+.shop-photos img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+@media (max-width:900px){.shop-grid{grid-template-columns:1fr}.map{min-height:320px}}
+@media (max-width:560px){.shop-photos{grid-template-columns:1fr 1fr}.shop-photos img:last-child{display:none}}
+
+/* ---------- insta ---------- */
+.insta{padding-top:0}
+.insta-row{display:grid;grid-template-columns:repeat(6,1fr);gap:.6rem}
+.insta-row a{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px}
+.insta-row img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.insta-row a::after{content:"";position:absolute;inset:0;background:rgba(30,58,43,.0);transition:background .3s}
+.insta-row a:hover img{transform:scale(1.1)}
+.insta-row a:hover::after{background:rgba(30,58,43,.35)}
+.insta-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.insta-head h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+@media (max-width:700px){.insta-row{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:rgba(247,241,230,.7);padding:5rem 0 2rem;overflow:hidden}
+.foot-big{font-family:Fraunces,serif;font-size:clamp(4rem,15vw,13rem);line-height:.85;color:var(--ivory);letter-spacing:-.04em;font-weight:500}
+.foot-big em{color:var(--gold);font-weight:300}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
+.foot-grid b{color:var(--ivory);display:block;margin-bottom:.6rem}
+.foot-grid a:hover{color:var(--gold-2)}
+.copy{margin-top:3rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:700px){.foot-grid{grid-template-columns:1fr}}
+
+/* floating whatsapp */
+.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:40;width:58px;height:58px;border-radius:50%;background:#1F7A4D;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,122,77,.8);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px}
+
+
+/* dynamic additions */
+.announce{position:fixed;inset:0 0 auto;z-index:55;background:var(--gold);color:var(--green);font-weight:700;font-size:.88rem;text-align:center;padding:.55rem 3rem}
+.announce button{position:absolute;right:.8rem;top:50%;translate:0 -50%;background:none;border:0;font-size:1.4rem;color:var(--green);cursor:pointer;width:36px;height:36px}
+body.has-announce header{top:36px}
+.card .price{display:inline-block;margin-top:.15rem;font-weight:700;font-size:.78rem;color:var(--gold)}
+.closed{padding:3rem 2rem;text-align:center;display:grid;place-content:center;gap:.8rem}
+.closed h3{font-size:2rem}
+.closed p{color:var(--muted)}
+.form-msg{min-height:1.2rem;text-align:center;font-weight:600;font-size:.9rem;margin-top:.6rem}
+.form-msg.err{color:var(--rose)}.form-msg.ok{color:#1F7A4D}
+input[type=tel]{width:100%;padding:.9rem 1rem;border-radius:14px;border:1.5px solid rgba(30,58,43,.14);background:var(--ivory);font:500 .95rem Manrope,sans-serif;color:var(--ink)}
+input.bad{border-color:var(--rose)!important}
+.empty-v{grid-column:1/-1;text-align:center;color:var(--muted);padding:3rem 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .line span{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- moulin (monogramme recréé en SVG) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mill" viewBox="0 0 100 100">
+      <path d="M43 40 L38 92 H62 L57 40 Z" fill="currentColor" opacity=".9"/>
+      <path d="M46 92 V78 a4 4 0 0 1 8 0 V92" fill="var(--ivory,#fff)" opacity=".9"/>
+      <rect x="47" y="56" width="6" height="7" rx="1" fill="var(--ivory,#fff)" opacity=".9"/>
+      <path d="M41 42 L50 32 L59 42 Z" fill="currentColor"/>
+      <g class="blades">
+        <circle cx="50" cy="38" r="3.2" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M50 38 L50 4"/><rect x="50" y="7" width="9" height="25" stroke-width="1.6"/>
+          <path d="M50 38 L84 38"/><rect x="56" y="38" width="25" height="9" stroke-width="1.6"/>
+          <path d="M50 38 L50 72"/><rect x="41" y="44" width="9" height="25" stroke-width="1.6"/>
+          <path d="M50 38 L16 38"/><rect x="19" y="29" width="25" height="9" stroke-width="1.6"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div><svg class="mill" viewBox="0 0 100 100"><use href="#mill"/></svg><p>MRABET</p></div>
+</div>
+
+<div class="announce" id="announce" hidden><span id="announceText"></span><button aria-label="Fermer" id="announceClose">×</button></div>
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Pâtisserie Mrabet — accueil">
+      <svg class="mill" viewBox="0 0 100 100"><use href="#mill"/></svg>
+      <div><b>MRABET</b><small>Pâtisserie & pains spéciaux</small></div>
+    </a>
+    <nav class="links" id="links">
+      <a href="#trompe">Trompe-l'œil</a>
+      <a href="#vitrine">La vitrine</a>
+      <a href="#evenements">Événements</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#commande">Commander</a>
+    </nav>
+    <a href="#commande" class="btn btn-primary">Commander</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Nabeul · Afh 2 · Avenue Habib Thameur</span>
+      <h1><span class="line"><span>La pâtisserie</span></span><span class="line"><span>qui trompe <em>l'œil,</em></span></span><span class="line"><span>jamais le goût.</span></span></h1>
+      <span class="ar">وشكون ما يعرفش المرابط؟</span>
+      <p class="lead">Fruits en trompe-l'œil, korean cakes, kounefa à la pistache, croissants dorés, glaces maison et gâteaux tunisiens : tout est fait chez nous, chaque jour.</p>
+      <div class="hero-cta">
+        <a href="#commande" class="btn btn-primary">Commander un gâteau
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#vitrine" class="btn btn-ghost">Voir la vitrine</a>
+      </div>
+      <div class="hero-facts">
+        <div><b data-count="29.9">0</b><span>k gourmands sur Instagram</span></div>
+        <div><b data-count="295">0</b><span>créations publiées</span></div>
+        <div><b>2 en 1</b><span>pâtisserie & boulangerie</span></div>
+      </div>
+    </div>
+    <div class="collage" id="collage">
+      <figure class="c1" data-speed="-0.06"><img src="img/trompe-loeil-peche.webp" alt="Pêche en trompe-l'œil, mangue et café — Pâtisserie Mrabet"></figure>
+      <figure class="c2" data-speed="0.08"><img src="img/viennoiseries.webp" alt="Croissants au chocolat et noisettes"></figure>
+      <figure class="c3" data-speed="0.03"><img src="img/kounefa-pistache.webp" alt="Kounefa à la pistache"></figure>
+      <div class="badge"><i></i>Fait maison chaque matin</div>
+      <svg class="mill-big" viewBox="0 0 100 100" id="millBig"><use href="#mill"/></svg>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Trompe-l'œil</span><span>Korean cakes</span><span>Kounefa pistache</span><span>Croissants</span><span>Bouza noisette</span><span>Glaces artisanales</span><span>Millefeuilles</span><span>Gâteaux tunisiens</span><span>Pièces montées</span><span>Pains spéciaux</span>
+    <span>Trompe-l'œil</span><span>Korean cakes</span><span>Kounefa pistache</span><span>Croissants</span><span>Bouza noisette</span><span>Glaces artisanales</span><span>Millefeuilles</span><span>Gâteaux tunisiens</span><span>Pièces montées</span><span>Pains spéciaux</span>
+  </div>
+</div>
+
+<!-- TROMPE L'OEIL -->
+<section class="trompe" id="trompe">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <span class="eyebrow">Notre signature</span>
+        <h2>Fruit… <em>ou gâteau ?</em></h2>
+      </div>
+      <p class="lead rv">Formés à l'art du trompe-l'œil, nos pâtissiers façonnent des fruits plus vrais que nature. Touchez une carte pour découvrir ce qui se cache dedans.</p>
+    </div>
+    <div class="trompe-grid" id="trompeGrid"></div>
+  </div>
+</section>
+
+<!-- VITRINE / MENU -->
+<section id="vitrine">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <span class="eyebrow">La vitrine</span>
+        <h2>Tout ce qui sort <em>de nos fours</em></h2>
+      </div>
+      <div class="tabs rv" role="tablist" id="tabs"></div>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- JOURNEE -->
+<section class="day">
+  <div class="wrap day-wrap">
+    <div class="day-sticky">
+      <span class="eyebrow">Une journée chez Mrabet</span>
+      <h2>Du premier pain <em>au dernier dessert</em></h2>
+      <p class="lead" style="margin-top:1rem">Pâtisserie, boulangerie, glacier et salon : chez Mrabet, chaque moment de la journée a sa douceur.</p>
+      <div class="day-photo" id="dayPhoto">
+        <img src="img/petit-dejeuner.webp" alt="" class="on" loading="lazy">
+        <img src="img/korean-chocolat-banane.webp" alt="" loading="lazy">
+        <img src="img/glace-praline.webp" alt="" loading="lazy">
+        <img src="img/vitrine-interieur.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <div>
+      <div class="moment on" data-i="0"><span class="t">01 · Le matin</span><h3>Pains spéciaux & croissants</h3><p>Pain olive, pain sans gluten, pain semoule, baguette, pain traditionnel et viennoiseries encore tièdes, avec un café au comptoir.</p><ul><li>Pain olive</li><li>Sans gluten</li><li>Semoule</li><li>Croissants</li></ul></div>
+      <div class="moment" data-i="1"><span class="t">02 · La pause</span><h3>Une part de korean cake</h3><p>Chocolat-banane, caramel ou fraise : nos korean cakes en couches de crème légère se dégustent sur place, dans un salon lumineux.</p><ul><li>Chocolat banane</li><li>Caramel</li><li>Fraise</li></ul></div>
+      <div class="moment" data-i="2"><span class="t">03 · Le goûter</span><h3>Glaces artisanales</h3><p>Praliné, tiramisu, pistache… nos glaces sont montées en boutique et servies généreusement, nappées et croquantes.</p><ul><li>Tiramisu</li><li>Praliné</li><li>Caramel beurre salé</li></ul></div>
+      <div class="moment" data-i="3"><span class="t">04 · Le soir</span><h3>La vitrine des grandes occasions</h3><p>Entremets, pâtisseries individuelles et plateaux à emporter pour finir la journée en beauté, ou pour faire plaisir à ceux qu'on aime.</p><ul><li>Entremets</li><li>Plateaux</li><li>Coffrets</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENEMENTS -->
+<section id="evenements">
+  <div class="wrap events-grid">
+    <div class="stack rv">
+      <figure class="s1" data-speed="-0.04"><img src="img/piece-montee.webp" alt="Pièce montée blanche aux roses" loading="lazy"></figure>
+      <figure class="s2" data-speed="0.05"><img src="img/verrines-salees.webp" alt="Verrines salées pour buffet" loading="lazy"></figure>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Sur commande</span>
+      <h2>Vos fêtes, <em>notre savoir-faire</em></h2>
+      <p class="lead" style="margin-top:1rem">Mariage, fiançailles, anniversaire, réussite ou Omra : on crée le gâteau et le buffet qui vous ressemblent, du sucré au salé.</p>
+      <div class="occasions">
+        <div class="occ"><b>Mariages & fiançailles</b><span>Pièces montées, plateaux</span></div>
+        <div class="occ"><b>Anniversaires</b><span>Gâteaux personnalisés enfants</span></div>
+        <div class="occ"><b>Buffets</b><span>Verrines sucrées & salées</span></div>
+        <div class="occ"><b>Fêtes & Aïd</b><span>Gâteaux tunisiens, Ramadan</span></div>
+      </div>
+      <a href="#commande" class="btn btn-primary" data-product="Gâteau d'événement">Demander un devis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMANDE -->
+<section class="order" id="commande">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">Commander</span><h2>Votre commande <em>en 30 secondes</em></h2></div>
+      <p class="lead rv">Choisissez, précisez, envoyez : votre message arrive directement sur notre WhatsApp. Nous vous confirmons la commande au plus vite.</p>
+    </div>
+    <div class="order-box rv">
+      <div class="order-side">
+        <img src="img/sac-kraft.webp" alt="Sac Pâtisserie Mrabet" loading="lazy" style="object-position:center 60%">
+        <div class="txt"><h3>Prêt à emporter.</h3><p>Retrait en boutique, avenue Habib Thameur, Nabeul. Pour une livraison, précisez-le dans votre message.</p></div>
+      </div>
+      <div class="closed" id="closedBox" hidden><h3>Commandes fermées</h3><p id="closedMsg"></p></div>
+      <form id="orderForm" novalidate>
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+        <div class="field">
+          <label>Que souhaitez-vous ?</label>
+          <div class="chips" id="prodChips"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="parts">Nombre de personnes</label><input type="number" id="parts" min="1" placeholder="ex. 12"></div>
+          <div class="field"><label for="date">Pour quand ?</label><input type="date" id="date"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="name">Votre nom *</label><input type="text" id="name" placeholder="Nom et prénom" autocomplete="name" maxlength="80" required></div>
+          <div class="field"><label for="phone">Téléphone *</label><input type="tel" id="phone" placeholder="ex. 22 123 456" autocomplete="tel" maxlength="20" required></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="mode">Retrait</label><select id="mode"><option>Retrait en boutique</option><option>Livraison (à confirmer)</option></select></div>
+          <div class="field" id="addrField" hidden><label for="address">Adresse de livraison</label><input type="text" id="address" placeholder="Quartier, rue…" maxlength="200"></div>
+        </div>
+        <div class="field"><label for="msg">Détails (parfum, texte sur le gâteau, thème…)</label><textarea id="msg" maxlength="1000" placeholder="ex. Chocolat-noisette, écrire « Joyeux anniversaire Sarra »"></textarea></div>
+        <button type="submit" class="btn wa">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+          Envoyer sur WhatsApp</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+        <p class="note">Ou appelez-nous : <a data-tel="phone1" href="tel:+21626089707"><b>26 089 707</b></a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE -->
+<section id="boutique">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv"><span class="eyebrow">La boutique</span><h2>Passez nous voir <em>à Nabeul</em></h2></div>
+      <p class="lead rv">Une façade en arche, des néons croissant et cornet, un salon pour s'asseoir : bienvenue chez Mrabet.</p>
+    </div>
+    <div class="shop-grid rv">
+      <div class="map"><iframe title="Carte Pâtisserie Mrabet Nabeul" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=P%C3%A2tisserie%20Mrabet%2C%20Avenue%20Habib%20Thameur%2C%20Nabeul&z=16&output=embed"></iframe></div>
+      <div class="shop-info">
+        <h3>Pâtisserie Mrabet</h3>
+        <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Adresse</b><span data-bind="address">116 Avenue Habib Thameur, Lahouech / Afh 2, Nabeul</span></div></div>
+        <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg><div><b>Commandes</b><a data-tel="phone1" href="tel:+21626089707">26 089 707</a><span data-show="phone2"> · <a data-tel="phone2" href="tel:+21699444976">99 444 976</a></span></div></div>
+        <div class="it" data-show="hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horaires</b><span data-bind="hours"></span></div></div>
+        <div class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><b>Instagram</b><a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener">@patisserie_mrabet_nabeul</a></div></div>
+        <a href="https://www.google.com/maps/search/?api=1&query=P%C3%A2tisserie+Mrabet+Avenue+Habib+Thameur+Nabeul" target="_blank" rel="noopener" class="btn" style="background:var(--gold);color:var(--green);margin-top:auto;justify-content:center">Itinéraire Google Maps</a>
+      </div>
+    </div>
+    <div class="shop-photos rv">
+      <img src="img/boutique-entree.webp" alt="Entrée de la Pâtisserie Mrabet" loading="lazy">
+      <img src="img/enseigne-mrabet.webp" alt="Enseigne lumineuse Mrabet et néons" loading="lazy">
+      <img src="img/facade-nuit.webp" alt="Façade de nuit Pâtisserie & Pains spéciaux" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- INSTA -->
+<section class="insta">
+  <div class="wrap">
+    <div class="insta-head rv"><h3>Suivez la vitrine <em class="serif" style="color:var(--gold);font-weight:300">en direct</em></h3><a class="btn btn-ghost" href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener">@patisserie_mrabet_nabeul</a></div>
+    <div class="insta-row rv">
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/buche-noel.webp" alt="Bûche de fin d'année" loading="lazy"></a>
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/glace-praline.webp" alt="Glace pralinée" loading="lazy"></a>
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/gateau-enfant.webp" alt="Gâteau d'anniversaire enfant" loading="lazy"></a>
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/korean-chocolat-banane.webp" alt="Korean cake chocolat banane" loading="lazy"></a>
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/vitrine-interieur.webp" alt="Intérieur de la boutique" loading="lazy"></a>
+      <a href="https://www.instagram.com/patisserie_mrabet_nabeul/" target="_blank" rel="noopener" aria-label="Instagram"><img src="img/luminaires.webp" alt="Luminaires dorés du salon" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">Mrabet<em>.</em></div>
+    <div class="foot-grid">
+      <div><b>Pâtisserie & Pains Spéciaux</b>Trompe-l'œil, korean cakes, viennoiseries, glaces et gâteaux tunisiens, faits maison à Nabeul.</div>
+      <div><b>Contact</b><a data-tel="phone1" href="tel:+21626089707">26 089 707</a><br><a data-tel="phone2" href="tel:+21699444976">99 444 976</a></div>
+      <div><b>Adresse</b>116 Av. Habib Thameur<br>Afh 2, Nabeul</div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Pâtisserie Mrabet · Nabeul</span><span><a href="admin/index.html" rel="nofollow" style="opacity:.6">Espace admin</a> · Site réalisé par Novael</span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/21626089707" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

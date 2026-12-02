@@ -1,0 +1,85 @@
+rules_version = '2';
+
+// Règles de sécurité — Pâtisserie Mrabet
+// - Tout le monde peut LIRE la vitrine (produits visibles, catégories, paramètres).
+// - Tout le monde peut CRÉER une commande depuis le site, avec des champs contrôlés
+//   et un numéro qui vient du compteur meta/counter (+1 en transaction).
+// - Seuls les administrateurs (document admins/{uid}) lisent/modifient le reste.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    // Comptes administrateurs : créés à la main dans la console Firebase.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && (request.method == "delete" || str(request.resource.data.name, 1, 60));
+    }
+
+    // Compteur des numéros de commande : +1 seulement.
+    match /meta/counter {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(["n"]) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(["n"]) && request.resource.data.n == resource.data.n + 1;
+      allow delete: if false;
+    }
+
+    match /products/{id} {
+      allow read: if resource.data.visible == true || isAdmin();
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && str(request.resource.data.name, 1, 80)
+        && (request.resource.data.price == null || (request.resource.data.price is number && request.resource.data.price >= 0));
+    }
+
+    match /orders/{id} {
+      // Commande publique depuis le site : champs fixes, statut "nouvelle", pas de montant.
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(["number","ref","type","product","persons","dueDate","mode","address",
+                                              "name","phone","details","status","source","total","deposit",
+                                              "internalNote","createdAt"])
+        && request.resource.data.keys().hasAll(["number","ref","type","name","phone","status","source","createdAt"])
+        && request.resource.data.number is int
+        && request.resource.data.number == getAfter(/databases/$(database)/documents/meta/counter).data.n
+        && request.resource.data.ref == "MR-" + string(request.resource.data.number)
+        && str(request.resource.data.type, 1, 60)
+        && str(request.resource.data.name, 2, 80)
+        && str(request.resource.data.phone, 8, 20)
+        && (!("product" in request.resource.data) || str(request.resource.data.product, 0, 80))
+        && (!("details" in request.resource.data) || str(request.resource.data.details, 0, 1000))
+        && (!("address" in request.resource.data) || str(request.resource.data.address, 0, 200))
+        && (!("mode" in request.resource.data) || str(request.resource.data.mode, 0, 40))
+        && (!("dueDate" in request.resource.data) || str(request.resource.data.dueDate, 0, 10))
+        && (!("persons" in request.resource.data) || request.resource.data.persons == null
+            || (request.resource.data.persons is int && request.resource.data.persons >= 1 && request.resource.data.persons <= 1000))
+        && request.resource.data.status == "nouvelle"
+        && request.resource.data.source == "site"
+        && request.resource.data.get("total", null) == null
+        && request.resource.data.get("deposit", null) == null
+        && request.resource.data.get("internalNote", "") == ""
+        && request.resource.data.createdAt == request.time
+      );
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Tout le reste est fermé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

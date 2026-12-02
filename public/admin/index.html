@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mrabet · Administration</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%231E3A2B%27/%3E%3Cpath d=%27M43 44L39 88H61L57 44Z%27 fill=%27%23E2BF7A%27/%3E%3Cg stroke=%27%23E2BF7A%27 stroke-width=%276%27%3E%3Cpath d=%27M50 40V10M50 40H80M50 40V70M50 40H20%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mill" viewBox="0 0 100 100">
+      <path d="M43 40 L38 92 H62 L57 40 Z" fill="currentColor"/>
+      <path d="M41 42 L50 32 L59 42 Z" fill="currentColor"/>
+      <circle cx="50" cy="38" r="3.2" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M50 38 L50 4"/><rect x="50" y="7" width="9" height="25" stroke-width="1.8"/>
+        <path d="M50 38 L84 38"/><rect x="56" y="38" width="25" height="9" stroke-width="1.8"/>
+        <path d="M50 38 L50 72"/><rect x="41" y="44" width="9" height="25" stroke-width="1.8"/>
+        <path d="M50 38 L16 38"/><rect x="19" y="29" width="25" height="9" stroke-width="1.8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ LOGIN ============ -->
+<div id="login" class="login" hidden>
+  <div class="login-art">
+    <img src="../img/trompe-loeil-peche.webp" alt="">
+    <div class="login-art-txt">
+      <svg class="mill" viewBox="0 0 100 100"><use href="#mill"/></svg>
+      <h1>Espace administration</h1>
+      <p>Gérez la vitrine, les commandes et les clients de la Pâtisserie Mrabet.</p>
+    </div>
+  </div>
+  <form class="login-box" id="loginForm" novalidate>
+    <div class="brand dark"><svg class="mill" viewBox="0 0 100 100"><use href="#mill"/></svg><div><b>MRABET</b><small>Administration</small></div></div>
+    <h2>Connexion</h2>
+    <p class="muted">Accès réservé aux administrateurs.</p>
+    <div class="warn" id="cfgWarn" hidden>Firebase n'est pas encore configuré. Remplissez <code>js/firebase-config.js</code> (voir GUIDE-DEPLOIEMENT.md).</div>
+    <label class="fl"><span>E-mail</span><input type="email" id="lEmail" autocomplete="username" required></label>
+    <label class="fl"><span>Mot de passe</span>
+      <span class="pw"><input type="password" id="lPass" autocomplete="current-password" required><button type="button" id="pwToggle" aria-label="Afficher le mot de passe">👁</button></span>
+    </label>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn primary block" id="lBtn" type="submit">Se connecter</button>
+    <button class="link" type="button" id="lReset">Mot de passe oublié ?</button>
+    <a class="link" href="../index.html">← Retour au site</a>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><svg class="mill" viewBox="0 0 100 100"><use href="#mill"/></svg><div><b>MRABET</b><small>Administration</small></div></div>
+    <nav class="menu" id="menu">
+      <a href="#dashboard" data-v="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z"/></svg>Tableau de bord</a>
+      <a href="#commandes" data-v="commandes"><svg viewBox="0 0 24 24"><path d="M7 4h10l1 3H6zM4 8h16l-1.5 12h-13z"/></svg>Commandes<span class="pill-new" id="newBadge" hidden>0</span></a>
+      <a href="#calendrier" data-v="calendrier"><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 8h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2"/></svg>Calendrier</a>
+      <a href="#produits" data-v="produits"><svg viewBox="0 0 24 24"><path d="M12 3c3 0 6 2 6 5H6c0-3 3-5 6-5zM4 10h16l-2 10H6z"/></svg>Produits</a>
+      <a href="#categories" data-v="categories"><svg viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg>Catégories</a>
+      <a href="#clients" data-v="clients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6zM17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/></svg>Clients</a>
+      <a href="#parametres" data-v="parametres"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4-2.2.7a7 7 0 0 1-.6 1.5l1 2.1-2 2-2.1-1a7 7 0 0 1-1.5.6L13 21h-2l-.7-2.2a7 7 0 0 1-1.5-.6l-2.1 1-2-2 1-2.1a7 7 0 0 1-.6-1.5L3 13v-2l2.2-.7a7 7 0 0 1 .6-1.5l-1-2.1 2-2 2.1 1a7 7 0 0 1 1.5-.6L11 3h2l.7 2.2a7 7 0 0 1 1.5.6l2.1-1 2 2-1 2.1c.3.5.5 1 .6 1.5L21 11z"/></svg>Paramètres</a>
+    </nav>
+    <div class="side-foot">
+      <a href="../index.html" target="_blank" rel="noopener" class="site-link">Voir le site ↗</a>
+      <div class="me"><span class="avatar" id="meAvatar">A</span><div><b id="meName">Admin</b><small id="meEmail"></small></div></div>
+      <button class="btn ghost-light block" id="logout">Déconnexion</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"/></svg></button>
+      <div><h1 id="vTitle">Tableau de bord</h1><p class="muted" id="vSub"></p></div>
+      <div class="top-actions" id="topActions"></div>
+    </header>
+    <div class="demo-bar" id="demoBar" hidden>Mode démo : Firebase n'est pas configuré, les données ne sont pas enregistrées.</div>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<!-- drawer commande -->
+<div class="drawer-wrap" id="drawerWrap" hidden>
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle"></aside>
+</div>
+
+<!-- modal générique -->
+<div class="modal-wrap" id="modalWrap" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="printArea" class="print-area"></div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>
